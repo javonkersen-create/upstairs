@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upstairs Cafe - Experience the Elevated Coffee Journey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #333333;
+            --light-gray: #4d4d4d;
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+            --accent-gray: #777777;
+            --shadow: rgba(0, 0, 0, 0.15);
+            --stair-color: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--medium-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .logo-text, .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* Header dengan efek tangga */
+        header {
+            background-color: var(--white);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: all 0.4s ease;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Logo dengan konsep tangga */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo-stair {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            height: 60px;
+        }
+
+        .stair-step {
+            height: 8px;
+            background-color: var(--black);
+            margin-bottom: 4px;
+            border-radius: 1px;
+        }
+
+        .stair-step:nth-child(1) {
+            width: 15px;
+        }
+        .stair-step:nth-child(2) {
+            width: 25px;
+        }
+        .stair-step:nth-child(3) {
+            width: 35px;
+        }
+        .stair-step:nth-child(4) {
+            width: 45px;
+        }
+        .stair-step:nth-child(5) {
+            width: 55px;
+        }
+
+        .logo-text {
+            color: var(--black);
+        }
+
+        .logo-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            position: relative;
+        }
+
+        .logo-text p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            font-weight: 500;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--black);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--black);
+        }
+
+        .nav-links a:hover:after, .nav-links a.active:after {
+            width: 100%;
+        }
+
+        /* Hero Section dengan visual tangga */
+        .hero {
+            height: 100vh;
+            background-color: var(--white);
+            display: flex;
+            align-items: center;
+            color: var(--black);
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-stair-bg {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--black) 0%, var(--dark-gray) 100%);
+            clip-path: polygon(100% 0, 100% 100%, 0 100%, 20% 0);
+        }
+
+        .stair-pattern {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 40%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent,
+                    transparent 30px,
+                    rgba(255, 255, 255, 0.05) 30px,
+                    rgba(255, 255, 255, 0.05) 60px
+                );
+            clip-path: polygon(100% 0, 100% 100%, 0 100%, 20% 0);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            color: var(--black);
+            line-height: 1.1;
+            position: relative;
+        }
+
+        .hero h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background-color: var(--black);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            color: var(--light-gray);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 38px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 0;
+            transition: all 0.3s;
+            text-align: center;
+            border: 2px solid var(--black);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: var(--black);
+            transition: left 0.4s;
+            z-index: -1;
+        }
+
+        .btn-primary {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            color: var(--black);
+        }
+
+        .btn-primary:hover:before {
+            left: 0;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--black);
+        }
+
+        .btn-secondary:hover {
+            color: var(--white);
+        }
+
+        .btn-secondary:hover:before {
+            left: 0;
+        }
+
+        /* About Section dengan desain tangga */
+        .about {
+            background-color: var(--off-white);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            color: var(--black);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2:before, .section-title h2:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 100px;
+            height: 1px;
+            background-color: var(--black);
+        }
+
+        .section-title h2:before {
+            right: calc(100% + 20px);
+        }
+
+        .section-title h2:after {
+            left: calc(100% + 20px);
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--light-gray);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+            box-shadow: 20px 20px 0 var(--dark-gray);
+        }
+
+        .stair-decoration {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: flex-end;
+        }
+
+        .stair-decoration-step {
+            height: 15px;
+            background-color: var(--black);
+            margin-bottom: 5px;
+            border-radius: 1px;
+        }
+
+        .stair-decoration-step:nth-child(1) {
+            width: 60px;
+        }
+        .stair-decoration-step:nth-child(2) {
+            width: 80px;
+        }
+        .stair-decoration-step:nth-child(3) {
+            width: 100px;
+        }
+        .stair-decoration-step:nth-child(4) {
+            width: 120px;
+        }
+        .stair-decoration-step:nth-child(5) {
+            width: 140px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .about-text h3:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--black);
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--light-gray);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--black);
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--black);
+        }
+
+        .feature-content p {
+            font-size: 1rem;
+            margin-bottom: 0;
+            color: var(--light-gray);
+        }
+
+        /* Menu Section dengan konsep tangga */
+        .menu {
+            background-color: var(--white);
+            position: relative;
+        }
+
+        .menu .section-title h2 {
+            color: var(--black);
+        }
+
+        .menu-stair-divider {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .menu-stair {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .menu-stair-step {
+            height: 10px;
+            background-color: var(--black);
+            margin-bottom: 5px;
+            border-radius: 1px;
+        }
+
+        .menu-stair-step:nth-child(1) {
+            width: 20px;
+        }
+        .menu-stair-step:nth-child(2) {
+            width: 40px;
+        }
+        .menu-stair-step:nth-child(3) {
+            width: 60px;
+        }
+        .menu-stair-step:nth-child(4) {
+            width: 80px;
+        }
+        .menu-stair-step:nth-child(5) {
+            width: 100px;
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background-color: transparent;
+            color: var(--black);
+            border: 1px solid var(--black);
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: var(--black);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            color: var(--white);
+        }
+
+        .category-btn.active:before, .category-btn:hover:before {
+            left: 0;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-item {
+            background-color: var(--off-white);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .menu-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: var(--black);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item:hover:before {
+            transform: scaleY(1);
+        }
+
+        .menu-item-content {
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .menu-item-text {
+            flex: 1;
+        }
+
+        .menu-item-header {
+            margin-bottom: 15px;
+        }
+
+        .menu-item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--black);
+            margin-bottom: 5px;
+        }
+
+        .menu-item-desc {
+            color: var(--light-gray);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .menu-item-price {
+            color: var(--black);
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-left: 20px;
+            white-space: nowrap;
+        }
+
+        /* Experience Section dengan visual tangga besar */
+        .experience {
+            background-color: var(--black);
+            color: var(--white);
+            position: relative;
+            padding: 120px 0;
+            overflow: hidden;
+        }
+
+        .experience-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .experience h2 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--white);
+        }
+
+        .experience p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .large-stair-bg {
+            position: absolute;
+            right: -100px;
+            bottom: 0;
+            width: 400px;
+            height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 40px,
+                rgba(255, 255, 255, 0.03) 40px,
+                rgba(255, 255, 255, 0.03) 80px
+            );
+            transform: skewX(-15deg);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--off-white);
+            color: var(--black);
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-section h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--black);
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--black);
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+            color: var(--light-gray);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info i {
+            color: var(--black);
+            margin-top: 5px;
+            font-size: 1.2rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            background-color: transparent;
+            border: 1px solid var(--black);
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--black);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        .opening-hours {
+            background-color: rgba(0, 0, 0, 0.03);
+            padding: 25px;
+        }
+
+        .opening-hours p {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .opening-hours p span {
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 3.5rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+                gap: 60px;
+            }
+            
+            .hero-stair-bg, .stair-pattern {
+                width: 50%;
+            }
+            
+            .menu-items {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2:before, .section-title h2:after {
+                width: 50px;
+            }
+            
+            .hero-stair-bg, .stair-pattern {
+                width: 70%;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-categories {
+                gap: 10px;
+            }
+            
+            .category-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-stair-bg, .stair-pattern {
+                display: none;
+            }
+            
+            .logo-text h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-stair">
+                    <div class="stair-step"></div>
+                    <div class="stair-step"></div>
+                    <div class="stair-step"></div>
+                    <div class="stair-step"></div>
+                    <div class="stair-step"></div>
+                </div>
+                <div class="logo-text">
+                    <h1>Upstairs</h1>
+                    <p>ELEVATED COFFEE EXPERIENCE</p>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-stair-bg"></div>
+        <div class="stair-pattern"></div>
+        <div class="container hero-content">
+            <h2>Elevate Your Coffee Experience</h2>
+            <p>Step up to a higher level of coffee craftsmanship at Upstairs Cafe. Where every cup is a journey upward in flavor, quality, and experience.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-primary">View Our Menu</a>
+                <a href="#experience" class="btn btn-secondary">The Upstairs Experience</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Upstairs</h2>
+                <p>Discover our philosophy of elevated coffee experiences through meticulous craftsmanship and attention to detail.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Upstairs Cafe Interior">
+                    <div class="stair-decoration">
+                        <div class="stair-decoration-step"></div>
+                        <div class="stair-decoration-step"></div>
+                        <div class="stair-decoration-step"></div>
+                        <div class="stair-decoration-step"></div>
+                        <div class="stair-decoration-step"></div>
+                    </div>
+                </div>
+                
+                <div class="about-text">
+                    <h3>Rising Above the Ordinary</h3>
+                    <p>Upstairs Cafe was founded on the principle that great coffee should be an elevated experience. Just as climbing stairs takes you to new heights, our coffee takes your taste buds on an upward journey.</p>
+                    <p>Every element of Upstairs Cafe is designed with intentionality – from the stepped architecture of our space to the layered flavors in our beverages. We believe that attention to detail at every step creates an unparalleled experience.</p>
+                    
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-mountain"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Elevated Sourcing</h4>
+                                <p>We source only the highest quality beans from sustainable farms at high altitudes.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Layered Craftsmanship</h4>
+                                <p>Each drink is crafted with multiple layers of flavor and technique.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Premium Experience</h4>
+                                <p>From service to ambiance, every aspect is designed for an elevated visit.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Upward Philosophy</h4>
+                                <p>We're constantly improving and elevating our craft and customer experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Menu</h2>
+                <p>Step up your coffee game with our carefully curated selection of beverages and treats.</p>
+            </div>
+            
+            <div class="menu-stair-divider">
+                <div class="menu-stair">
+                    <div class="menu-stair-step"></div>
+                    <div class="menu-stair-step"></div>
+                    <div class="menu-stair-step"></div>
+                    <div class="menu-stair-step"></div>
+                    <div class="menu-stair-step"></div>
+                </div>
+            </div>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="coffee">Coffee</button>
+                <button class="category-btn" data-category="tea">Tea</button>
+                <button class="category-btn" data-category="signature">Signature</button>
+                <button class="category-btn" data-category="pastry">Pastry</button>
+            </div>
+            
+            <div class="menu-items">
+                <!-- Coffee -->
+                <div class="menu-item" data-category="coffee">
+                    <div class="menu-item-content">
+                        <div class="menu-item-text">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Altitude Espresso</div>
+                            </div>
+                            <p class="menu-item-desc">Single-origin espresso from high-altitude Ethiopian beans with notes of blueberry and dark chocolate.</p>
+                        </div>
+                        <div class="menu-item-price">$5.50</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="coffee">
+                    <div class="menu-item-content">
+                        <div class="menu-item-text">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Step-Up Latte</div>
+                            </div>
+                            <p class="menu-item-desc">Our signature latte with house-made vanilla syrup and a perfect microfoam finish.</p>
+                        </div>
+                        <div class="menu-item-price">$6.50</div>
+                    </div>
+                </div>
+                
+                <!-- Tea -->
+                <div class="menu-item" data-category="tea">
+                    <div class="menu-item-content">
+                        <div class="menu-item-text">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Elevated Matcha</div>
+                            </div>
+                            <p class="menu-item-desc">Ceremonial grade matcha whisked to perfection, served traditionally or as a latte.</p>
+                        </div>
+                        <div class="menu-item-price">$6.00</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="tea">
+                    <div class="menu-item-content">
+                        <div class="menu-item-text">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Staircase Chai</div>
+                            </div>
+                            <p class="menu-item-desc">House-blended chai with layers of spice, steamed milk, and a touch of honey.</p>
+                        </div>
+                        <div class="menu-item-price">$5.75</div>
+                    </div>
+                </div>
+                
+                <!-- Signature -->
+                <div class="menu-item" data-category="signature">
+                    <div class="menu-item-content">
+                        <div class="menu-item-text">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Upstairs Cold Brew</div>
+                            </div>
+                            <p class="menu-item-desc">Slow-steeped for 18 hours with notes of caramel and stone fruit, served over a large ice sphere.</p>
+                        </div>
+                        <div class="menu-item-price">$6.75</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="signature">
+                    <div class="menu-item-content">
+                        <div class="menu-item-text">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">The Ascent</div>
+                            </div>
+                            <p class="menu-item-desc">Layered drink with espresso, chocolate, and hazelnut, topped with house-made whipped cream.</p>
+                        </div>
+                        <div class="menu-item-price">$7.50</div>
+                    </div>
+                </div>
+                
+                <!-- Pastry -->
+                <div class="menu-item" data-category="pastry">
+                    <div class="menu-item-content">
+                        <div class="menu-item-text">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Step Croissant</div>
+                            </div>
+                            <p class="menu-item-desc">Flaky, buttery croissant with layers that rise to perfection, served warm.</p>
+                        </div>
+                        <div class="menu-item-price">$4.50</div>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="pastry">
+                    <div class="menu-item-content">
+                        <div class="menu-item-text">
+                            <div class="menu-item-header">
+                                <div class="menu-item-name">Altitude Chocolate Cake</div>
+                            </div>
+                            <p class="menu-item-desc">Rich, layered chocolate cake with espresso buttercream and chocolate ganache.</p>
+                        </div>
+                        <div class="menu-item-price">$8.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="large-stair-bg"></div>
+        <div class="container experience-content">
+            <h2>The Upstairs Experience</h2>
+            <p>More than just a cafe, Upstairs is a destination for those who appreciate the journey as much as the destination. Our space features actual stepped seating areas, layered lighting, and an ambiance that literally and figuratively takes you to another level.</p>
+            <p>Visit us to experience coffee culture elevated to an art form, where every detail from bean to brew is executed with precision and passion.</p>
+            <a href="#contact" class="btn btn-primary">Plan Your Visit</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Upstairs Cafe</h3>
+                    <p>Where coffee meets elevation. Experience the journey upward with every sip in our thoughtfully designed space.</p>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <p><strong>Location:</strong></p>
+                            <p>123 Elevation Avenue<br>Top Floor District</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <p><strong>Reservations:</strong></p>
+                            <p>(555) 123-4567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <div class="opening-hours">
+                        <p>Monday - Friday <span>7:00 AM - 9:00 PM</span></p>
+                        <p>Saturday <span>8:00 AM - 10:00 PM</span></p>
+                        <p>Sunday <span>8:00 AM - 8:00 PM</span></p>
+                        <p style="margin-top: 20px; font-style: italic; color: var(--black);">*Last orders 30 minutes before closing</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>The Journey Upward</h3>
+                    <p>At Upstairs Cafe, we believe that the best experiences come from rising above the ordinary. Our stepped architecture serves as a metaphor for our coffee philosophy – each step represents a layer of flavor, quality, and craftsmanship.</p>
+                    <p>Join us on this upward journey and discover what happens when coffee culture reaches new heights.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Upstairs Cafe. All rights reserved. | Experience the Elevated Coffee Journey</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling untuk navigasi
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a, .btn');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        
+                        // Update active nav link
+                        if (this.parentElement && this.parentElement.classList.contains('nav-links')) {
+                            document.querySelectorAll('nav a').forEach(item => item.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                        
+                        // Scroll ke section yang dituju
+                        const targetId = this.getAttribute('href');
+                        const targetSection = document.querySelector(targetId);
+                        
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Menu category filtering
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Show/hide menu items based on category
+                    menuItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Highlight nav link berdasarkan posisi scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('nav a');
+                
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
